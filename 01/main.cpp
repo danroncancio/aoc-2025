@@ -19,22 +19,41 @@ int main()
     while (std::getline(input, line))
     {
         std::string direction = line.substr(0, 1);
-        std::string distance = line.substr(1);
+        int distance = std::stoi(line.substr(1));
         
         std::cout << direction << " " << distance << std::endl;
 
         if (direction == "R")
         {
-            dial_value = (dial_value + std::stoi(distance)) % 100;
+            for (int i = 0; i < distance; i++)
+            {
+                dial_value++;
+                if (dial_value > 99)
+                {
+                    dial_value = 0;
+                }
+
+                if (dial_value == 0)
+                {
+                    password++;
+                }
+            }
         }
         else if (direction == "L")
         {
-            dial_value = (dial_value - std::stoi(distance) + 100) % 100;
-        }
+            for (int i = 0; i < distance; i++)
+            {
+                dial_value--;
+                if (dial_value < 0)
+                {
+                    dial_value = 99;
+                }
 
-        if (dial_value == 0)
-        {
-            password += 1;
+                if (dial_value == 0)
+                {
+                    password++;
+                }
+            }
         }
         
         std::cout << dial_value << std::endl;
